@@ -9,28 +9,29 @@
 </head>
 <body>
     <a href="https://github.com/Bautilongo/hexbot" target="_blank" class="star-button-floating">⭐ Star</a>
+    <button id="langToggle" class="lang-toggle">🇬🇧 EN</button>
     
     <div class="modal" id="welcomeModal">
         <div class="modal-content">
-            <h2>Buenas! 👋</h2>
-            <p>Si esta app te sirve, considera darle Star ⭐ en Github<p>
+            <h2 data-en="Hello! 👋" data-es="¡Buenas! 👋">¡Buenas! 👋</h2>
+            <p data-en="If this app helps you, consider giving it a Star ⭐ on Github" data-es="Si esta app te sirve, considera darle Star ⭐ en Github">Si esta app te sirve, considera darle Star ⭐ en Github</p>
             <div class="modal-buttons">
-                <button class="modal-button secondary" id="modalDismiss">Después</button>
-                <a href="https://github.com/Bautilongo/hexbot" class="modal-button primary" id="modalPrimary">Llevame ahí! <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" style="display: inline; margin-left: 0.4em; vertical-align: -0.125em;"><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5v9A1.5 1.5 0 0 0 6.5 13h9a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 15.5 1h-9zm0 1h9a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5z" fill="currentColor"/><path d="M11 2v2h2V2h-2zm-1 3V3h2v2h-2z" fill="currentColor"/><path d="M13.146 3.354l-7.778 7.778" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none"/></svg></a>
+                <button class="modal-button secondary" id="modalDismiss" data-en="Later" data-es="Después">Después</button>
+                <a href="https://github.com/Bautilongo/hexbot" class="modal-button primary" id="modalPrimary" data-en="Take me there! " data-es="¡Llevame ahí! ">¡Llevame ahí! <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" style="display: inline; margin-left: 0.4em; vertical-align: -0.125em;"><path d="M6.5 1A1.5 1.5 0 0 0 5 2.5v9A1.5 1.5 0 0 0 6.5 13h9a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 15.5 1h-9zm0 1h9a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5z" fill="currentColor"/><path d="M11 2v2h2V2h-2zm-1 3V3h2v2h-2z" fill="currentColor"/><path d="M13.146 3.354l-7.778 7.778" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none"/></svg></a>
             </div>
         </div>
     </div>
 
     <div class="container">
-        <h1>Conversor de Steam hex</h1>
-        <h4>Basta de steamid.pro y tardar 2 horas por id: acá es más corta</h4>
+        <h1 data-en="Steam Hex Converter" data-es="Conversor de Steam hex">Conversor de Steam hex</h1>
+        <h4 data-en="Forget steamid.pro and wasting 2 hours per id: here it's faster" data-es="Basta de steamid.pro y tardar 2 horas por id: acá es más corta">Basta de steamid.pro y tardar 2 horas por id: acá es más corta</h4>
         <div class="error-message" id="errorMessage"></div>
         <div class="input-group">
             <input type="text" placeholder="https://steamcommunity.com/profiles/..." id="steamInput">
-            <button id="convertBtn">Convertir</button>
+            <button id="convertBtn" data-en="Convert" data-es="Convertir">Convertir</button>
         </div>
         <div class="result" id="result">
-            <div class="result-label">Tu hex</div>
+            <div class="result-label" data-en="Your hex" data-es="Tu hex">Tu hex</div>
             <div class="result-value" id="resultValue"></div>
         </div>
     </div>

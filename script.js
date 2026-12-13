@@ -1,12 +1,68 @@
 const WORKER_URL = 'https://hexbot.bautilongo10.workers.dev';
 
-// Welcome modal logic
+// Language management
+const TRANSLATIONS = {
+    es: {
+        'later': 'Después',
+        'convert': 'Convertir',
+        'invalid_url': 'URL inválida!',
+        'empty_input': 'Por favor ingresá una URL',
+        'converting': 'Converting...'
+    },
+    en: {
+        'later': 'Later',
+        'convert': 'Convert',
+        'invalid_url': 'Invalid URL!',
+        'empty_input': 'Please enter a URL',
+        'converting': 'Converting...'
+    }
+};
+
+let currentLang = localStorage.getItem('hexbot-lang') || 'es';
+
+function setLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('hexbot-lang', lang);
+    
+    // Update all elements with data attributes
+    document.querySelectorAll('[data-en][data-es]').forEach(el => {
+        const textOnly = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-es');
+        // Preserve any child nodes (like SVGs)
+        const childNodes = Array.from(el.childNodes).filter(node => node.nodeType !== 3);
+        el.textContent = textOnly;
+        childNodes.forEach(child => el.appendChild(child));
+    });
+    
+    // Update button text
+    document.getElementById('convertBtn').setAttribute('data-convert', TRANSLATIONS[lang]['convert']);
+    document.getElementById('modalDismiss').setAttribute('data-dismiss', TRANSLATIONS[lang]['later']);
+    
+    // Update placeholder
+    const placeholder = lang === 'en' 
+        ? 'https://steamcommunity.com/profiles/...' 
+        : 'https://steamcommunity.com/profiles/...';
+    document.getElementById('steamInput').placeholder = placeholder;
+    
+    // Update language toggle button
+    const toggleBtn = document.getElementById('langToggle');
+    toggleBtn.textContent = lang === 'es' ? '🇬🇧 EN' : '🇪🇸 ES';
+}
+
+// Initialize language on page load
 document.addEventListener('DOMContentLoaded', function() {
+    setLanguage(currentLang);
+    
     const hasVisited = localStorage.getItem('hexbot-visited');
     if (!hasVisited) {
         document.getElementById('welcomeModal').classList.add('show');
         localStorage.setItem('hexbot-visited', 'true');
     }
+});
+
+// Language toggle button
+document.getElementById('langToggle').addEventListener('click', function() {
+    const newLang = currentLang === 'es' ? 'en' : 'es';
+    setLanguage(newLang);
 });
 
 document.getElementById('modalDismiss').addEventListener('click', function() {
@@ -74,12 +130,12 @@ document.getElementById('convertBtn').addEventListener('click', async function (
   
   if (!input.value.trim()) {
     input.classList.add('error-shake');
-    errorMessage.textContent = 'Por favor ingresá una URL';
+    errorMessage.textContent = TRANSLATIONS[currentLang]['empty_input'];
     errorMessage.classList.add('show');
     return;
   }
 
-  resultValue.textContent = 'Converting...';
+  resultValue.textContent = TRANSLATIONS[currentLang]['converting'];
   result.classList.add('show');
 
   const hex = await steamUrlToHex(input.value);
@@ -90,7 +146,7 @@ document.getElementById('convertBtn').addEventListener('click', async function (
     input.classList.remove('error-shake');
   } else {
     input.classList.add('error-shake');
-    errorMessage.textContent = 'URL inválida!';
+    errorMessage.textContent = TRANSLATIONS[currentLang]['invalid_url'];
     errorMessage.classList.add('show');
     result.classList.add('error');
     result.classList.remove('show');

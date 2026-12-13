@@ -278,6 +278,36 @@ footer {
     background: rgba(88, 101, 242, 0.3);
 }
 
+.lang-toggle {
+    position: fixed;
+    top: 20px;
+    right: 110px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.1s;
+    text-decoration: none;
+    font-size: 14px;
+    color: #dee0fc;
+    background: rgba(88, 101, 242, 0.15);
+    border: 1px solid rgba(88, 101, 242, 0.3);
+    z-index: 100;
+}
+
+.lang-toggle:hover {
+    background: rgba(88, 101, 242, 0.3);
+    border-color: rgba(88, 101, 242, 0.5);
+}
+
+.lang-toggle:active {
+    background: rgba(88, 101, 242, 0.4);
+    transform: scale(0.98);
+}
+
 @media (max-width: 480px) {
     .container {
         padding: 30px 20px;
